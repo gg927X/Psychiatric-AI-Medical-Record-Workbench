@@ -494,61 +494,6 @@ export default function SettingsPage() {
         </Alert>
       ) : null}
 
-      {/*
-        右下角装饰插图（public/assets/images/ds_pic_cut.png，原图 ds_pic.jpg 保留作素材）。
-        纯装饰：pointerEvents:none + aria-hidden，<lg（1200px 以下）隐藏，避免压住表单。
-      */}
-      <Box
-        aria-hidden="true"
-        sx={{
-          position: 'fixed',
-          right: { lg: 34, xl: 52 },
-          bottom: 20,
-          width: { lg: 214, xl: 244 },
-          display: { xs: 'none', lg: 'block' },
-          pointerEvents: 'none',
-          userSelect: 'none',
-          opacity: 0.94,
-          maskImage:
-            'radial-gradient(ellipse 90% 90% at 50% 47%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0.55) 88%, rgba(0,0,0,0) 100%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 90% 90% at 50% 47%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0.55) 88%, rgba(0,0,0,0) 100%)',
-          '&::before': {
-            content: '""',
-            position: 'absolute',
-            inset: '-8% -6% 0 -6%',
-            borderRadius: '50%',
-            background:
-              'radial-gradient(circle at 50% 52%, rgba(80,170,205,0.30) 0%, rgba(50,145,180,0.14) 42%, transparent 72%)',
-            filter: 'blur(24px)',
-            zIndex: -1,
-          },
-        }}
-      >
-        <Box
-          component="img"
-          src="/assets/images/ds_pic_cut.png"
-          alt=""
-          sx={{
-            display: 'block',
-            width: '100%',
-            height: 'auto',
-            filter:
-              'brightness(0.95) contrast(1.04) saturate(1.05) drop-shadow(0 14px 24px rgba(4,24,34,0.55))',
-          }}
-        />
-        <Box
-          sx={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: '10%',
-            background:
-              'linear-gradient(to top, rgba(12,50,64,0.62) 0%, rgba(12,50,64,0.24) 55%, rgba(12,50,64,0) 100%)',
-          }}
-        />
-      </Box>
     </Box>
   );
 }

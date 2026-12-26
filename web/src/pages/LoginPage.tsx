@@ -171,20 +171,20 @@ export default function LoginPage() {
         </Card>
       </Box>
 
-      {/* 页面页脚：版权 + 开源许可。许可为 CC BY-NC 4.0（可修改分发、不可商用），全文见仓库根目录 LICENSE */}
+      {/* 页面页脚：版权 + 开源许可。许可为 Apache License 2.0，全文见仓库根目录 LICENSE / NOTICE */}
       <Box component="footer" sx={{ pb: 2, px: 2, textAlign: 'center' }}>
         <Typography variant="caption" color="text.secondary">
-          © @//github/ GG927X · 本项目采用{' '}
+          © 2026 gg927X · 本项目采用{' '}
           <Link
-            href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans"
+            href="https://www.apache.org/licenses/LICENSE-2.0"
             target="_blank"
             rel="noopener noreferrer"
             underline="hover"
             color="inherit"
           >
-            CC BY-NC 4.0
+            Apache License 2.0
           </Link>{' '}
-          许可（可修改分发，禁止商业使用）
+          许可（可修改分发与商业使用，需保留版权与许可声明）
         </Typography>
         <Typography
           variant="caption"

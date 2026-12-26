@@ -1,0 +1,15 @@
+精神科 AI 病历工作台
+Psychiatric AI Medical Record Workbench
+Copyright 2026 gg927X
+
+This product includes third-party software. Their copyright notices and licenses
+are retained in this repository, including:
+
+- better-sqlite3 and its prebuilt native binaries (server/vendor/native/LICENSE-better-sqlite3)
+- pinyin-pro (server/vendor/pinyin-pro/LICENSE)
+- fast-xml-parser (server/vendor/fast-xml-parser/LICENSE)
+- strnum (server/vendor/strnum/LICENSE)
+- OPPO Sans font (web/public/fonts/OPPO-Sans-4.0-License.txt and web/src/assets/fonts/...)
+- Caddy (tools/caddy/LICENSE, only where the optional Caddy binary is distributed)
+
+All third-party components remain under their respective licenses.
