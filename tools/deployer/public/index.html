@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>部署管理器 · AI病历系统</title>
+<style>
+  :root{
+    --bg:#060c12;
+    --panel:rgba(50,145,180,.10);
+    --panel-2:rgba(50,145,180,.06);
+    --border:rgba(120,190,220,.18);
+    --border-strong:rgba(120,190,220,.34);
+    --accent:#3291b4;
+    --accent-2:#6cd0ef;
+    --text:#f2f7fa;
+    --muted:#9db6c4;
+    --ok:#58d68d;
+    --warn:#ffd76a;
+    --danger:#ff7b7b;
+    --mono:"Cascadia Mono","Consolas","SFMono-Regular",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(50,145,180,.28), transparent 60%),
+      radial-gradient(900px 600px at 95% 5%, rgba(20,80,120,.35), transparent 55%),
+      linear-gradient(180deg,#060c12 0%,#04080d 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    font-size:14px;
+    line-height:1.6;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 22px 64px}
+  header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;gap:14px;align-items:center}
+  .logo{
+    width:44px;height:44px;border-radius:13px;flex:none;
+    background:linear-gradient(145deg,rgba(108,208,239,.9),rgba(50,145,180,.75));
+    box-shadow:0 8px 24px rgba(50,145,180,.35), inset 0 1px 0 rgba(255,255,255,.4);
+    display:grid;place-items:center;color:#04222e;font-weight:800;font-size:19px;
+  }
+  h1{font-size:20px;margin:0;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .env{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .pill{
+    font-size:12px;color:var(--muted);background:var(--panel-2);
+    border:1px solid var(--border);border-radius:999px;padding:5px 11px;white-space:nowrap;
+  }
+  .pill b{color:var(--text);font-weight:600}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px 18px 16px;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 10px 34px rgba(0,0,0,.28);
+  }
+  .card.wide{grid-column:1 / -1}
+  .card h2{
+    font-size:13px;margin:0 0 14px;color:var(--accent-2);font-weight:700;
+    letter-spacing:1.4px;text-transform:uppercase;display:flex;align-items:center;gap:9px;
+  }
+  .card h2 .num{
+    width:20px;height:20px;border-radius:7px;display:grid;place-items:center;
+    background:rgba(50,145,180,.22);border:1px solid var(--border-strong);
+    font-size:11px;color:var(--accent-2);letter-spacing:0;
+  }
+
+  .row{display:flex;gap:8px}
+  input[type=text],input[type=number],input[type=password]{
+    width:100%;background:rgba(3,12,18,.65);color:var(--text);
+    border:1px solid var(--border);border-radius:10px;padding:10px 12px;
+    font-family:var(--mono);font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  input:focus{border-color:var(--border-strong);box-shadow:0 0 0 3px rgba(50,145,180,.16)}
+  input::placeholder{color:#6b8494}
+
+  button{
+    font-family:inherit;font-size:13.5px;cursor:pointer;border-radius:10px;
+    border:1px solid var(--border-strong);
+    background:linear-gradient(180deg,rgba(255,236,190,.16),rgba(255,215,106,.10));
+    color:#ffe9b8;padding:10px 16px;white-space:nowrap;
+    transition:transform .12s, box-shadow .15s, opacity .15s;
+  }
+  button:hover:not(:disabled){box-shadow:0 6px 18px rgba(255,215,106,.18);transform:translateY(-1px)}
+  button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  button.ghost{
+    background:rgba(50,145,180,.14);color:var(--accent-2);
+    border-color:var(--border);padding:9px 13px;font-size:12.5px;
+  }
+  button.ghost:hover:not(:disabled){background:rgba(50,145,180,.22);box-shadow:none}
+  button.primary{
+    background:linear-gradient(180deg,#4fb2d6,#2f89a9);color:#04191f;border-color:transparent;
+    font-weight:700;padding:12px 26px;
+    box-shadow:0 10px 26px rgba(50,145,180,.34);
+  }
+  button.primary:hover:not(:disabled){box-shadow:0 14px 32px rgba(50,145,180,.44)}
+  button.danger{background:rgba(255,123,123,.14);color:var(--danger);border-color:rgba(255,123,123,.36)}
+
+  .hint{color:var(--muted);font-size:12.5px;margin-top:8px}
+  .status{margin-top:14px;border-top:1px dashed var(--border);padding-top:12px;display:flex;flex-direction:column;gap:7px}
+  .kvs{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12.5px}
+  .kvs dt{color:var(--muted)}
+  .kvs dd{margin:0;font-family:var(--mono);font-size:12.5px;word-break:break-all}
+
+  .tag{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);display:inline-block}
+  .tag.ok{color:var(--ok);border-color:rgba(88,214,141,.4);background:rgba(88,214,141,.10)}
+  .tag.bad{color:var(--danger);border-color:rgba(255,123,123,.4);background:rgba(255,123,123,.10)}
+  .tag.warn{color:var(--warn);border-color:rgba(255,215,106,.4);background:rgba(255,215,106,.10)}
+  .tag.info{color:var(--accent-2);border-color:var(--border-strong);background:rgba(50,145,180,.14)}
+
+  .drop{
+    border:1.5px dashed var(--border-strong);border-radius:13px;
+    padding:26px 18px;text-align:center;cursor:pointer;
+    background:rgba(3,12,18,.35);transition:background .15s,border-color .15s;
+  }
+  .drop:hover,.drop.over{background:rgba(50,145,180,.12);border-color:var(--accent-2)}
+  .drop .big{font-size:14px;margin-bottom:4px}
+  .drop .small{color:var(--muted);font-size:12.5px}
+
+  .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:12px}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .2s}
+
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed rgba(120,190,220,.10)}
+  .opt:last-child{border-bottom:none}
+  .opt input[type=checkbox]{margin-top:4px;width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex:none}
+  .opt .t{font-size:13.5px}
+  .opt .d{color:var(--muted);font-size:12px;margin-top:1px}
+  .opt.danger-opt .t{color:var(--danger)}
+
+  .steps{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+  .steps li{display:flex;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+  .steps .dot{width:16px;height:16px;border-radius:50%;flex:none;border:1.5px solid var(--border-strong);position:relative}
+  .steps li.ok .dot{background:var(--ok);border-color:var(--ok)}
+  .steps li.fail .dot{background:var(--danger);border-color:var(--danger)}
+  .steps li.warn .dot{background:var(--warn);border-color:var(--warn)}
+  .steps li.running .dot{border-color:var(--accent-2);animation:pulse 1.1s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(108,208,239,.5)}50%{box-shadow:0 0 0 5px rgba(108,208,239,0)}}
+  .steps .detail{color:var(--muted);font-size:12px;margin-left:auto;text-align:right;max-width:60%}
+
+  .log{
+    font-family:var(--mono);font-size:12px;line-height:1.75;
+    background:rgba(2,7,11,.72);border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-all;
+  }
+  .log .l-info{color:#b9cfdb}
+  .log .l-ok{color:var(--ok)}
+  .log .l-warn{color:var(--warn)}
+  .log .l-error{color:var(--danger)}
+  .log .l-step{color:var(--accent-2);font-weight:700}
+  .log .l-muted{color:#6b8494}
+
+  .modal{
+    position:fixed;inset:0;background:rgba(2,6,10,.72);backdrop-filter:blur(6px);
+    display:none;place-items:center;z-index:50;padding:24px;
+  }
+  .modal.open{display:grid}
+  .modal .box{
+    width:min(660px,100%);max-height:78vh;display:flex;flex-direction:column;
+    background:#08131c;border:1px solid var(--border-strong);border-radius:16px;overflow:hidden;
+    box-shadow:0 24px 70px rgba(0,0,0,.6);
+  }
+  .modal .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+  .modal .hd .path{font-family:var(--mono);font-size:12.5px;color:var(--muted);flex:1;word-break:break-all}
+  .modal .list{overflow:auto;padding:8px}
+  .dir{
+    display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;
+    font-size:13px;
+  }
+  .dir:hover{background:rgba(50,145,180,.16)}
+  .dir .icon{color:var(--accent-2);width:16px;text-align:center;flex:none}
+  .modal .ft{padding:12px 16px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+
+  .banner{
+    border-radius:12px;padding:11px 14px;font-size:13px;margin-bottom:14px;
+    border:1px solid var(--border);
+  }
+  .banner.warn{background:rgba(255,215,106,.09);border-color:rgba(255,215,106,.34);color:#ffe9b8}
+  .banner.bad{background:rgba(255,123,123,.10);border-color:rgba(255,123,123,.34);color:#ffd0d0}
+  .banner.ok{background:rgba(88,214,141,.10);border-color:rgba(88,214,141,.34);color:#c9f5dc}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">部</div>
+      <div>
+        <h1>部署管理器</h1>
+        <div class="sub">AI病历生成与结果分析系统（精神科）· 服务器端升级工具</div>
+      </div>
+    </div>
+    <div class="env" id="envInfo"></div>
+  </header>
+
+  <!-- 口令 -->
+  <div class="card wide hidden" id="tokenCard" style="margin-bottom:16px">
+    <h2><span class="num">🔑</span>访问口令</h2>
+    <div class="row">
+      <input type="password" id="tokenInput" placeholder="部署器已启用访问口令，请输入" />
+      <button class="ghost" id="tokenSave">确定</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- 1. 目标目录 -->
+    <div class="card">
+      <h2><span class="num">1</span>目标服务目录</h2>
+      <div class="row">
+        <input type="text" id="targetPath" placeholder="例如 D:\psy-medrecord" />
+        <button class="ghost" id="btnBrowse">浏览…</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="ghost" id="btnInspect">检测目录</button>
+        <button class="ghost" id="btnStatus">服务状态</button>
+        <button class="ghost" id="btnStart" disabled>启动</button>
+        <button class="ghost danger hidden" id="btnStop">停止</button>
+      </div>
+      <div class="status" id="targetStatus">
+        <div class="hint">选择服务器上已部署的目录（含 server\src 与 web\dist）。</div>
+      </div>
+    </div>
+
+    <!-- 2. 升级包 -->
+    <div class="card">
+      <h2><span class="num">2</span>导入升级包</h2>
+      <div class="drop" id="drop">
+        <div class="big">把 zip 包拖到这里，或点击选择文件</div>
+        <div class="small">支持开发机 `pack-portable.mjs --update` 产出的升级包（也可用完整包）</div>
+      </div>
+      <input type="file" id="fileInput" accept=".zip" class="hidden" />
+      <div class="bar hidden" id="uploadBar"><i></i></div>
+      <div class="status" id="pkgStatus">
+        <div class="hint">包只保存在系统临时目录，部署器重启后需重新上传。</div>
+      </div>
+    </div>
+
+    <!-- 3. 选项 -->
+    <div class="card wide">
+      <h2><span class="num">3</span>部署选项</h2>
+      <div class="opt">
+        <input type="checkbox" id="optBackup" checked />
+        <div><div class="t">部署前备份数据库与环境配置</div>
+          <div class="d">复制 server\data\app.db（含 WAL）与 server\.env 到 .deploy\backups\，强烈建议保持勾选。</div></div>
+      </div>
+      <div class="opt">
+        <input type="checkbox" id="optRestart" checked />
+        <div><div class="t">部署完成后自动启动服务</div>
+          <div class="d">启动后做 /api/health 健康检查；不通过会自动回滚到上一版本。</div></div>
+      </div>
+      <div class="opt">
+        <input type="checkbox" id="optClean" />
+        <div><div class="t">清理陈旧文件（web/dist、server/src、web/src、scripts）</div>
+          <div class="d">删除目标目录里「包内已不存在」的旧文件，避免旧哈希资源堆积。默认关闭。</div></div>
+      </div>
+      <div class="opt">
+        <input type="checkbox" id="optConfig" />
+        <div><div class="t">用包内版本覆盖现场修改过的配置文件</div>
+          <div class="d">默认保留 <span style="font-family:var(--mono)">server/src/config/lab-page.*.json</span>（院内接口地址），包内新版本另存为 .incoming。</div></div>
+      </div>
+      <div class="opt danger-opt">
+        <input type="checkbox" id="optImportDb" />
+        <div><div class="t">导入包内数据库（覆盖服务器现有患者数据）</div>
+          <div class="d">仅用于「把开发机数据整库搬到新服务器」。默认关闭；勾选后需输入 OVERWRITE。</div></div>
+      </div>
+      <div class="row hidden" id="confirmRow" style="margin-top:10px">
+        <input type="text" id="confirmText" placeholder="输入 OVERWRITE 以确认覆盖数据" />
+      </div>
+      <div class="row" style="margin-top:12px;align-items:center">
+        <span class="hint" style="margin:0;flex:1">保留最近备份份数</span>
+        <input type="number" id="optKeep" value="5" min="1" max="50" style="width:90px" />
+      </div>
+    </div>
+
+    <!-- 4. 执行 -->
+    <div class="card wide">
+      <h2><span class="num">4</span>执行部署</h2>
+      <div class="row" style="align-items:center">
+        <button class="primary" id="btnDeploy" disabled>开始部署</button>
+        <span class="hint" style="margin:0" id="deployHint">请先选择目标目录并导入升级包</span>
+      </div>
+      <div class="banner hidden" id="resultBanner"></div>
+      <ul class="steps hidden" id="steps"></ul>
+      <div class="log hidden" id="logBox"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 目录浏览 -->
+<div class="modal" id="browseModal">
+  <div class="box">
+    <div class="hd">
+      <span class="path" id="browsePath">此电脑</span>
+      <button class="ghost" id="browseUp">上一级</button>
+    </div>
+    <div class="list" id="browseList"></div>
+    <div class="ft">
+      <button class="ghost" id="browseCancel">取消</button>
+      <button class="primary" id="browsePick" style="padding:9px 18px">选择此目录</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ *
+ * 状态
+ * ------------------------------------------------------------------ */
+const S = {
+  token: localStorage.getItem('deployer.token') || '',
+  needsToken: false,
+  target: null,        // inspectTarget 结果
+  pkg: null,           // 上传后的包元信息
+  jobId: null,
+  jobSince: 0,
+  polling: null,
+};
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+/* ------------------------------------------------------------------ *
+ * API
+ * ------------------------------------------------------------------ */
+async function api(pathname, { method = 'GET', body, headers = {} } = {}) {
+  const h = { ...headers };
+  if (S.token) h['X-Deploy-Token'] = S.token;
+  if (body !== undefined && !(body instanceof Blob)) {
+    h['Content-Type'] = 'application/json';
+    body = JSON.stringify(body);
+  }
+  const res = await fetch(pathname, { method, headers: h, body });
+  let json = null;
+  try { json = await res.json(); } catch { /* 非 JSON */ }
+  if (!res.ok || !json || json.ok === false) {
+    const msg = (json && json.error) || `请求失败（HTTP ${res.status}）`;
+    throw new Error(msg);
+  }
+  return json.data;
+}
+
+/** 上传包：用 XHR 以便拿到进度 */
+function uploadPackage(file) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/upload');
+    xhr.setRequestHeader('X-File-Name', encodeURIComponent(file.name));
+    if (S.token) xhr.setRequestHeader('X-Deploy-Token', S.token);
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) {
+        const pct = Math.round((e.loaded / e.total) * 100);
+        $('uploadBar').querySelector('i').style.width = pct + '%';
+        $('pkgStatus').innerHTML = '';
+        $('pkgStatus').appendChild(el('div', 'hint', `正在上传… ${pct}%`));
+      }
+    };
+    xhr.onload = () => {
+      let json = null;
+      try { json = JSON.parse(xhr.responseText); } catch { /* ignore */ }
+      if (xhr.status >= 200 && xhr.status < 300 && json && json.ok) resolve(json.data);
+      else reject(new Error((json && json.error) || `上传失败（HTTP ${xhr.status}）`));
+    };
+    xhr.onerror = () => reject(new Error('上传失败：网络错误'));
+    xhr.send(file);
+  });
+}
+
+/* ------------------------------------------------------------------ *
+ * 渲染：环境信息
+ * ------------------------------------------------------------------ */
+async function loadInfo() {
+  try {
+    const d = await api('/api/info');
+    S.needsToken = d.needsToken;
+    if (d.needsToken && !S.token) $('tokenCard').classList.remove('hidden');
+    const box = $('envInfo');
+    box.innerHTML = '';
+    box.appendChild(el('span', 'pill', `Node `)).insertAdjacentHTML('beforeend', `<b>v${d.node}</b> · ABI ${d.abi}`);
+    box.appendChild(el('span', 'pill', `主机 `)).insertAdjacentHTML('beforeend', `<b>${d.hostname}</b>`);
+    box.appendChild(el('span', 'pill', `端口 `)).insertAdjacentHTML('beforeend', `<b>${d.port}</b>`);
+    if (d.defaultTarget) {
+      $('targetPath').value = d.defaultTarget;
+      inspectTarget();
+    }
+  } catch (err) {
+    $('envInfo').appendChild(el('span', 'pill', `连接失败：${err.message}`));
+  }
+}
+
+$('tokenSave').onclick = () => {
+  S.token = $('tokenInput').value.trim();
+  localStorage.setItem('deployer.token', S.token);
+  $('tokenCard').classList.add('hidden');
+  loadInfo();
+};
+
+/* ------------------------------------------------------------------ *
+ * 目录检测
+ * ------------------------------------------------------------------ */
+function fmtBytes(n) {
+  if (n == null) return '—';
+  if (n < 1024) return n + ' B';
+  const u = ['KB', 'MB', 'GB', 'TB']; let v = n, i = -1;
+  do { v /= 1024; i++; } while (v >= 1024 && i < u.length - 1);
+  return v.toFixed(2) + ' ' + u[i];
+}
+
+async function inspectTarget() {
+  const p = $('targetPath').value.trim();
+  if (!p) return;
+  const box = $('targetStatus');
+  box.innerHTML = '<div class="hint">检测中…</div>';
+  try {
+    const d = await api('/api/inspect', { method: 'POST', body: { path: p } });
+    S.target = d;
+    renderTarget(d);
+    updateDeployButton();
+  } catch (err) {
+    box.innerHTML = '';
+    box.appendChild(el('div', 'banner bad', '检测失败：' + err.message));
+  }
+}
+
+function renderTarget(d) {
+  const box = $('targetStatus');
+  box.innerHTML = '';
+
+  const head = el('div');
+  head.style.display = 'flex';
+  head.style.gap = '6px';
+  head.style.flexWrap = 'wrap';
+  head.appendChild(el('span', 'tag ' + (d.isApp ? 'ok' : 'warn'), d.isApp ? '已安装实例' : '新目录 / 目录为空'));
+  head.appendChild(el('span', 'tag ' + (d.listening ? 'warn' : 'info'), d.listening ? `端口 ${d.port} 运行中` : `端口 ${d.port} 未监听`));
+  if (d.db) head.appendChild(el('span', 'tag ok', '数据库 ' + fmtBytes(d.db.size)));
+  else head.appendChild(el('span', 'tag bad', '无数据库'));
+  box.appendChild(head);
+
+  const kv = el('dl', 'kvs');
+  const add = (k, v) => { kv.appendChild(el('dt', null, k)); kv.appendChild(el('dd', null, v)); };
+  add('目录', d.dir);
+  if (d.installed) {
+    add('上次部署版本', `${d.installed.gitShort || '—'}（${d.installed.packageType || '—'}，${(d.installed.builtAt || '').slice(0, 19).replace('T', ' ')}）`);
+  } else {
+    add('上次部署版本', '无部署清单（可能是手工解压的目录）');
+  }
+  add('环境配置', d.hasEnv ? 'server\\.env 已存在（部署时保留）' : '缺 server\\.env（部署后需手工创建）');
+  add('内置运行时', d.runtimeNode ? 'runtime\\node.exe 存在' : '无（使用系统 Node）');
+  add('已有备份', d.backupCount ? `${d.backupCount} 份（${fmtBytes(d.backupBytes)}）` : '无');
+  if (d.freeBytes != null) add('磁盘剩余', fmtBytes(d.freeBytes));
+  box.appendChild(kv);
+
+  if (d.db) {
+    box.appendChild(el('div', 'hint', `数据库修改时间：${(d.db.mtime || '').slice(0, 19).replace('T', ' ')}（部署不会改动它）`));
+  }
+  $('btnStart').disabled = d.listening;
+  $('btnStop').classList.toggle('hidden', !d.listening);
+}
+
+$('btnInspect').onclick = inspectTarget;
+$('targetPath').addEventListener('keydown', (e) => { if (e.key === 'Enter') inspectTarget(); });
+
+$('btnStatus').onclick = async () => {
+  if (!$('targetPath').value.trim()) return;
+  try {
+    const d = await api('/api/service', { method: 'POST', body: { targetDir: $('targetPath').value.trim(), action: 'status' } });
+    $('targetStatus').prepend(el('div', 'banner ' + (d.listening ? 'ok' : 'warn'), d.listening ? `端口 ${d.port} 服务运行中` : `端口 ${d.port} 未监听（服务未启动）`));
+    inspectTarget();
+  } catch (err) { alert(err.message); }
+};
+
+async function serviceAction(action) {
+  const btn = action === 'start' ? $('btnStart') : $('btnStop');
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = action === 'start' ? '启动中…' : '停止中…';
+  try {
+    await api('/api/service', { method: 'POST', body: { targetDir: $('targetPath').value.trim(), action } });
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    btn.textContent = old;
+    btn.disabled = false;
+    inspectTarget();
+  }
+}
+$('btnStart').onclick = () => serviceAction('start');
+$('btnStop').onclick = () => serviceAction('stop');
+
+/* ------------------------------------------------------------------ *
+ * 目录浏览
+ * ------------------------------------------------------------------ */
+let browsePath = '';
+async function openBrowse(start) {
+  $('browseModal').classList.add('open');
+  await loadBrowse(start || $('targetPath').value.trim() || '');
+}
+async function loadBrowse(p) {
+  try {
+    const d = await api('/api/browse?path=' + encodeURIComponent(p || ''));
+    browsePath = d.path;
+    $('browsePath').textContent = d.path || '此电脑（选择磁盘）';
+    $('browseUp').disabled = !d.path;
+    const list = $('browseList');
+    list.innerHTML = '';
+    if (d.error) list.appendChild(el('div', 'banner bad', d.error));
+    if (!d.dirs.length) list.appendChild(el('div', 'hint', '（没有子目录）'));
+    for (const dir of d.dirs) {
+      const row = el('div', 'dir');
+      row.appendChild(el('span', 'icon', dir.isDrive ? '💽' : '📁'));
+      row.appendChild(el('span', null, dir.name));
+      if (dir.isApp) {
+        const t = el('span', 'tag ok', '本系统');
+        t.style.marginLeft = 'auto';
+        row.appendChild(t);
+      }
+      row.onclick = () => loadBrowse(dir.path);
+      list.appendChild(row);
+    }
+  } catch (err) {
+    alert(err.message);
+  }
+}
+$('btnBrowse').onclick = () => openBrowse();
+$('browseCancel').onclick = () => $('browseModal').classList.remove('open');
+$('browseUp').onclick = () => {
+  const parts = browsePath.split(/[\\/]/).filter(Boolean);
+  if (!parts.length) { loadBrowse(''); return; }
+  parts.pop();
+  let up = parts.join('\\');
+  if (/^[A-Za-z]:$/.test(up)) up += '\\';
+  loadBrowse(up);
+};
+$('browsePick').onclick = () => {
+  $('targetPath').value = browsePath || $('targetPath').value;
+  $('browseModal').classList.remove('open');
+  inspectTarget();
+};
+
+/* ------------------------------------------------------------------ *
+ * 上传升级包
+ * ------------------------------------------------------------------ */
+$('drop').onclick = () => $('fileInput').click();
+$('fileInput').onchange = (e) => { if (e.target.files[0]) handleFile(e.target.files[0]); };
+['dragover', 'dragenter'].forEach((ev) => $('drop').addEventListener(ev, (e) => {
+  e.preventDefault(); $('drop').classList.add('over');
+}));
+['dragleave', 'drop'].forEach((ev) => $('drop').addEventListener(ev, (e) => {
+  e.preventDefault(); $('drop').classList.remove('over');
+}));
+$('drop').addEventListener('drop', (e) => {
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) handleFile(f);
+});
+
+async function handleFile(file) {
+  if (!/\.zip$/i.test(file.name)) { alert('只支持 .zip 升级包'); return; }
+  $('uploadBar').classList.remove('hidden');
+  $('uploadBar').querySelector('i').style.width = '0%';
+  $('pkgStatus').innerHTML = '<div class="hint">正在上传…</div>';
+  try {
+    const meta = await uploadPackage(file);
+    S.pkg = meta;
+    renderPkg(meta);
+    updateDeployButton();
+  } catch (err) {
+    $('pkgStatus').innerHTML = '';
+    $('pkgStatus').appendChild(el('div', 'banner bad', err.message));
+  } finally {
+    $('uploadBar').classList.add('hidden');
+  }
+}
+
+function renderPkg(m) {
+  const box = $('pkgStatus');
+  box.innerHTML = '';
+  const s = m.summary || {};
+  const mf = m.manifest || {};
+
+  const head = el('div');
+  head.style.display = 'flex'; head.style.gap = '6px'; head.style.flexWrap = 'wrap';
+  const kind = mf.packageType === 'update' ? '升级包' : mf.packageType === 'full' ? '完整包' : '未知类型';
+  head.appendChild(el('span', 'tag ' + (mf.packageType === 'update' ? 'ok' : 'info'), kind));
+  head.appendChild(el('span', 'tag ' + (s.containsDatabase ? 'warn' : 'ok'), s.containsDatabase ? '含数据库' : '不含数据库'));
+  if (s.containsDeps) head.appendChild(el('span', 'tag info', '含依赖'));
+  if (s.containsRuntime) head.appendChild(el('span', 'tag info', '含 Node 运行时'));
+  if (!s.hasWebDist) head.appendChild(el('span', 'tag bad', '缺 web/dist'));
+  box.appendChild(head);
+
+  const kv = el('dl', 'kvs');
+  const add = (k, v) => { kv.appendChild(el('dt', null, k)); kv.appendChild(el('dd', null, v)); };
+  add('文件', `${m.name}（${fmtBytes(m.size)}）`);
+  add('提交号', mf.gitShort || '—');
+  add('打包时间', (mf.builtAt || '').slice(0, 19).replace('T', ' ') || '—');
+  add('文件条目', `${s.entryCount} 个，解压后约 ${fmtBytes(s.totalBytes)}`);
+  add('SHA256', m.sha256.slice(0, 32) + '…');
+  box.appendChild(kv);
+
+  if (s.containsDatabase) {
+    box.appendChild(el('div', 'banner warn', '该包内含 server\\data\\app.db。为避免覆盖服务器现有患者数据，部署时会自动跳过它；如确需用包内数据库初始化，请勾选「导入包内数据库」并输入 OVERWRITE。'));
+  }
+  if (!s.hasServerCode) {
+    box.appendChild(el('div', 'banner bad', '包内没有 server/src/index.js，可能不是本系统的包，请确认后再部署。'));
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 部署
+ * ------------------------------------------------------------------ */
+$('optImportDb').onchange = (e) => {
+  $('confirmRow').classList.toggle('hidden', !e.target.checked);
+};
+$('optKeep').onchange = (e) => {
+  const v = Math.min(50, Math.max(1, Number(e.target.value) || 5));
+  e.target.value = v;
+};
+
+function updateDeployButton() {
+  const ok = Boolean(S.target && S.pkg);
+  $('btnDeploy').disabled = !ok || Boolean(S.jobId);
+  if (S.jobId) { $('deployHint').textContent = '部署进行中…'; return; }
+  if (!S.target && !S.pkg) $('deployHint').textContent = '请先选择目标目录并导入升级包';
+  else if (!S.target) $('deployHint').textContent = '请先选择目标目录';
+  else if (!S.pkg) $('deployHint').textContent = '请先导入升级包';
+  else $('deployHint').textContent = `将把 ${S.pkg.name} 部署到 ${S.target.dir}`;
+}
+
+$('btnDeploy').onclick = async () => {
+  if (!S.target || !S.pkg) return;
+  const importDb = $('optImportDb').checked;
+  const confirmText = $('confirmText').value.trim();
+
+  const warn = importDb
+    ? '⚠ 你勾选了「导入包内数据库」，服务器现有患者数据将被包内数据库替换。\n执行前会自动备份，但请确认这是你要的结果。\n\n继续吗？'
+    : `即将把升级包部署到：\n${S.target.dir}\n\n数据库、.env、uploads、logs 都不会被改动。继续吗？`;
+  if (!confirm(warn)) return;
+
+  $('logBox').classList.remove('hidden');
+  $('logBox').textContent = '';
+  $('steps').classList.remove('hidden');
+  $('steps').innerHTML = '';
+  $('resultBanner').classList.add('hidden');
+  $('btnDeploy').disabled = true;
+
+  try {
+    const d = await api('/api/deploy', {
+      method: 'POST',
+      body: {
+        packageId: S.pkg.id,
+        targetDir: S.target.dir,
+        confirmText,
+        options: {
+          backup: $('optBackup').checked,
+          restart: $('optRestart').checked,
+          cleanStale: $('optClean').checked,
+          overwriteConfig: $('optConfig').checked,
+          importDatabase: importDb,
+          keepBackups: Number($('optKeep').value) || 5,
+        },
+      },
+    });
+    S.jobId = d.jobId;
+    S.jobSince = 0;
+    pollJob();
+  } catch (err) {
+    $('resultBanner').classList.remove('hidden');
+    $('resultBanner').className = 'banner bad';
+    $('resultBanner').textContent = err.message;
+    $('btnDeploy').disabled = false;
+    updateDeployButton();
+  }
+};
+
+function renderSteps(steps) {
+  const box = $('steps');
+  box.innerHTML = '';
+  for (const s of steps || []) {
+    const li = el('li', s.status || '');
+    li.appendChild(el('span', 'dot'));
+    li.appendChild(el('span', null, s.label));
+    if (s.detail) li.appendChild(el('span', 'detail', s.detail));
+    box.appendChild(li);
+  }
+}
+
+function appendLogs(lines) {
+  const box = $('logBox');
+  const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+  for (const line of lines) {
+    const div = el('div', 'l-' + (line.level || 'info'));
+    const t = new Date(line.t);
+    const hh = String(t.getHours()).padStart(2, '0');
+    const mm = String(t.getMinutes()).padStart(2, '0');
+    const ss = String(t.getSeconds()).padStart(2, '0');
+    div.textContent = `${hh}:${mm}:${ss}  ${line.msg}`;
+    box.appendChild(div);
+  }
+  if (atBottom) box.scrollTop = box.scrollHeight;
+}
+
+function pollJob() {
+  if (S.polling) return;
+  const tick = async () => {
+    if (!S.jobId) return;
+    try {
+      const d = await api(`/api/job?id=${encodeURIComponent(S.jobId)}&since=${S.jobSince}`);
+      if (d.logs && d.logs.length) {
+        appendLogs(d.logs);
+        S.jobSince = d.total;
+      }
+      renderSteps(d.steps);
+      if (d.status === 'success' || d.status === 'failed') {
+        S.jobId = null;
+        clearInterval(S.polling);
+        S.polling = null;
+        finishJob(d);
+        return;
+      }
+    } catch (err) {
+      clearInterval(S.polling);
+      S.polling = null;
+      S.jobId = null;
+      $('resultBanner').classList.remove('hidden');
+      $('resultBanner').className = 'banner bad';
+      $('resultBanner').textContent = '读取进度失败：' + err.message;
+    }
+  };
+  S.polling = setInterval(tick, 700);
+  tick();
+}
+
+function finishJob(d) {
+  const b = $('resultBanner');
+  b.classList.remove('hidden');
+  const r = d.result || {};
+  if (d.status === 'success') {
+    const st = r.stats || {};
+    b.className = 'banner ok';
+    b.innerHTML = '';
+    b.appendChild(el('div', null,
+      `部署成功：写入 ${st.written ?? 0} 个文件，新增 ${st.created ?? 0} 个，未变 ${st.unchanged ?? 0} 个，` +
+      `受保护跳过 ${st.protectedSkipped ?? 0} 个${st.busySkipped ? `，被占用跳过 ${st.busySkipped} 个` : ''}。`));
+    if (r.backup && r.backup.dir) {
+      b.appendChild(el('div', 'hint', `备份目录：${r.backup.dir}`));
+    }
+    if (S.target) {
+      const a = el('a', null, `打开系统 http://localhost:${S.target.port}`);
+      a.href = `http://localhost:${S.target.port}`;
+      a.target = '_blank';
+      a.style.color = 'var(--accent-2)';
+      a.style.display = 'inline-block';
+      a.style.marginTop = '6px';
+      b.appendChild(a);
+    }
+  } else {
+    b.className = 'banner bad';
+    b.innerHTML = '';
+    b.appendChild(el('div', null, d.error || (r.error || '部署失败')));
+    if (r.rollback) {
+      b.appendChild(el('div', 'hint',
+        r.rollback.ok ? '已自动回滚到部署前的版本。' : `回滚过程中出现问题：${(r.rollback.problems || []).join('；')}`));
+    }
+  }
+  $('btnDeploy').disabled = false;
+  $('deployHint').textContent = '部署已结束，可再次部署或关闭本页。';
+  inspectTarget();
+}
+
+/* ------------------------------------------------------------------ *
+ * 启动
+ * ------------------------------------------------------------------ */
+loadInfo();
+</script>
+</body>
+</html>

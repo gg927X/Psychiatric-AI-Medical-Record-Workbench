@@ -1,0 +1,74 @@
+# ============ 依赖 ============
+node_modules/
+*/node_modules/
+.npm/
+.pnpm-store/
+
+# ============ 环境变量（含密钥，禁止入库） ============
+.env
+.env.*
+!.env.example
+
+# ============ SQLite 运行时产物 ============
+data/
+data/*.db
+data/*.db-*
+server/data/
+server/data/*.db
+server/data/*.db-*
+*.sqlite
+*.sqlite3
+
+# ============ 上传文件（运行时） ============
+uploads/
+server/uploads/
+uploads/*
+server/uploads/*
+
+# ============ 探测脚本输出（含页面 DOM / 网络样本，可能含敏感信息） ============
+server/src/scripts/probe-output/*
+!server/src/scripts/probe-output/README.md
+
+# ============ 构建产物 / 缓存 ============
+dist/
+build/
+web/dist/
+dist-portable/
+build-info.json
+*.log
+logs/
+.run/
+coverage/
+.cache/
+# server/vendor 中的第三方运行时库（如 pinyin-pro）自带 dist 目录，属于源码依赖，必须保留
+!server/vendor/**/dist/
+!server/vendor/**/dist/**
+
+# ============ 临时 QA / 探测脚本产物（跑完即删，不属源码） ============
+.qa-*
+server/.qa-*
+*.qa-tmp.*
+
+# ============ 部署管理器运行时产物（备份/快照/作业记录） ============
+.deploy/
+deploy-manifest.json
+deploy-manifest.json.incoming
+
+# ============ Agent 工作区（AI 记忆与任务数据，不随代码分发） ============
+.workbuddy/
+
+# ============ 编辑器 / 系统 ============
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Caddy 二进制（约 50MB，不入库；离线包打包时从 tools/caddy 读取）
+tools/caddy/*.exe
+
+# 一键启动包产物（zip + 临时解压目录，约 100MB+，不入库）
+dist-oneclick/
+
+# 全量部署包（主站 + AIsite，约 1.2GB，不入库）
+dist-full/

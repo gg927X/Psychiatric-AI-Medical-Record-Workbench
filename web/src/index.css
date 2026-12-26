@@ -1,0 +1,163 @@
+@font-face {
+  font-family: 'OPPO Sans 4.0';
+  src: url('./assets/fonts/OPPO-Sans-4.0.ttf') format('truetype');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   壁纸底 + 暗色蒙层（对齐院内主站 main.css 的 body / body::before）
+   主站用的是 VistaWallpaper.jpg；这里没有该图，改用等效的多层径向渐变
+   模拟「深蓝天幕 + 地平线冷光」，视觉观感一致且零额外请求。
+   ★ 整体色调 = 淡蓝 rgb(50,145,180)：底层各层都由该色派生（同色相明暗变化），
+     保证「整页偏淡蓝」但不牺牲正文对比度（浅蓝大面积纯色会让 13px 正文低于 4.5:1）。
+   ============================================================ */
+body {
+  font-family: 'OPPO Sans 4.0', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  color: #ffffff;
+  background-color: #0b2f3c;
+  background-image:
+    radial-gradient(1100px 640px at 16% 4%, rgba(50, 145, 180, 0.68) 0%, transparent 62%),
+    radial-gradient(900px 520px at 86% 14%, rgba(45, 132, 166, 0.6) 0%, transparent 60%),
+    radial-gradient(1200px 720px at 52% 106%, rgba(34, 112, 142, 0.7) 0%, transparent 62%),
+    linear-gradient(150deg, #10414f 0%, #1b5f74 46%, #0b2f3c 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 暗色蒙层：压暗四周、突出中心，保证玻璃面板上的文字对比度 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(4, 32, 44, 0.42) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 75%, rgba(6, 40, 54, 0.36) 0%, transparent 55%),
+    linear-gradient(135deg, rgba(4, 26, 36, 0.46) 0%, rgba(8, 42, 54, 0.3) 55%, rgba(6, 32, 44, 0.42) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: rgba(50, 145, 180, 0.35);
+  color: #fff;
+}
+
+/* 细滚动条（强调色，与主站一致） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(50, 145, 180, 0.45) rgba(255, 255, 255, 0.05);
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 5px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(50, 145, 180, 0.4);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(50, 145, 180, 0.65);
+  background-clip: padding-box;
+}
+
+/* ============================================================
+   统一后台（/site/*、/submit-note）：黑金 + 主站金色粒子背景
+   ------------------------------------------------------------
+   particles.js 自己会画一层近黑底（#050509），这里把基础主题的蓝黑
+   渐变与暗色蒙层关掉，让粒子画布露出来；离开后台时移除类即可恢复。
+   ============================================================ */
+body.console-mode {
+  background-color: #050509;
+  background-image: none;
+}
+
+body.console-mode::before {
+  display: none;
+}
+
+/* 免责提示常驻条：琥珀色玻璃 */
+.app-disclaimer {
+  background: rgba(255, 183, 77, 0.14);
+  color: #ffe0b2;
+  border-bottom: 1px solid rgba(255, 183, 77, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 免责提示条上的关闭按钮：与琥珀色玻璃底融合 */
+.app-disclaimer .MuiIconButton-root {
+  flex-shrink: 0;
+}
+
+/* 病历输出区（可编辑） */
+.record-output {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  font-size: 15px;
+  min-height: 320px;
+}
+
+/* 趋势对比表格表头吸附（深色不透明底，避免滚动时穿透） */
+.trend-table thead th {
+  position: sticky;
+  top: 0;
+  background: rgba(11, 44, 56, 0.96);
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+
+/* notistack Toast：主站的深色玻璃条（notistack 自带亮色底，必须 !important 覆盖） */
+.notistack-MuiContent {
+  background: rgba(13, 44, 57, 0.94) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(180, 220, 255, 0.2) !important;
+  border-left-width: 3px !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.notistack-MuiContent-info {
+  border-left-color: #3291b4 !important;
+}
+.notistack-MuiContent-success {
+  border-left-color: #4ade80 !important;
+}
+.notistack-MuiContent-warning {
+  border-left-color: #ffb74d !important;
+}
+.notistack-MuiContent-error {
+  border-left-color: #ff6b6b !important;
+}
+

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!--
+  测试夹具：RIS「详情」POST 的响应页（结构：只内嵌一段 window.open 脚本，指向二级报告页）。
+  ⚠ 全部为虚构占位数据：申请单号 2026090900000001、病历号 0000000。
+  用途：server/tests/imaging-parsers.test.mjs 断言 extractReportUrl 的提取与绝对化。
+-->
+<html lang="zh-CN">
+<head><meta charset="gb2312"><title>影像报告</title></head>
+<body>
+<form name="form1" method="post" action="ReportList.aspx" id="form1">
+  <input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMTY1MjM0NTY3OA9kFgJmD2QWAgIDD2QWBgIBDw8WAh4EVGV4dAUM5YWxMjDmnaHorrDlvZdkZAIDDw8WAh8ABQbml6Dnm7nlZGQCBQ8PFgIfAAUG5peg55u45YWzZGQYAQUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgEFEkdyaWRWaWV3UnB0TGlzdCRjdGwwMg==" />
+</form>
+<script type="text/javascript">
+  //<![CDATA[
+  window.open('ViewPDF.aspx?requisitionid=2026090900000001&patientid=0000000&filepath=0000000%2F20260909%2FCT.dcm', '_blank');
+  //]]>
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  测试夹具：RIS 报告正文页（#lblTitle / #lblFinding / #lblImpression）。
+  ⚠ 全部为虚构占位数据：患者「患者A」、申请单号 2026090900000001，描述与结论均为虚构示例。
+  正文刻意包含 &nbsp; 与连续空行，用于断言 normalizeReportText 的清洗规则。
+  用途：server/tests/imaging-parsers.test.mjs 断言 parseReport。
+-->
+<html lang="zh-CN">
+<head><meta charset="gb2312"><title>影像检查报告</title></head>
+<body>
+<div class="report">
+  <div id="lblTitle">胸部CT平扫</div>
+  <div class="section-title">影像描述</div>
+  <div id="lblFinding">
+    双肺纹理增多，双肺下叶见少许斑片状模糊影，边界欠清，余肺野未见明确实变影。&nbsp;
+    气管居中，纵隔内未见明显肿大淋巴结。
+    <br />
+    <br />
+    <br />
+    双侧胸腔未见积液，心影大小形态未见明显异常。
+  </div>
+  <div class="section-title">影像结论</div>
+  <div id="lblImpression">
+    双肺下叶少许炎症；建议结合临床，必要时复查。
+  </div>
+</div>
+</body>
+</html>

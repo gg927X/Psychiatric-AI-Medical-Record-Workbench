@@ -1,0 +1,36 @@
+{
+  "name": "psychiatric-ai-medical-record-workbench",
+  "version": "1.1.25",
+  "description": "精神科 AI 病历工作台 · 面向精神科教学与病历书写训练的 AI 病历生成与结果分析系统（本地优先，Express + SQLite）",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "npm --prefix server install --ignore-scripts --no-audit --no-fund --loglevel=error",
+    "bootstrap": "npm --prefix server install --ignore-scripts",
+    "db:init": "npm --prefix server run db:init",
+    "dev": "npm --prefix server run dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "dev:all": "concurrently -n server,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix web run dev\"",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test",
+    "build": "node scripts/build-info.mjs && npm --prefix web run build",
+    "version:show": "node scripts/build-info.mjs --show",
+    "version:bump": "node scripts/bump-version.mjs",
+    "start:bg": "node scripts/start-background.mjs",
+    "daemon": "node scripts/daemon.mjs",
+    "autostart": "node scripts/autostart.mjs",
+    "stop": "node scripts/stop.mjs",
+    "pack": "node scripts/pack-portable.mjs",
+    "pack:update": "node scripts/pack-portable.mjs --update --manifest",
+    "verify:update": "node scripts/verify-update-package.mjs",
+    "deployer": "node tools/deployer/deployer.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "license": "CC-BY-NC-4.0",
+  "private": true
+}

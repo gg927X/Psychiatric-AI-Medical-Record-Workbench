@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--
+  测试夹具：RIS 影像报告列表页（结构与实测页面一致：21 个 tr = 1 表头 + 20 数据行，每行 11 个 td）。
+  ⚠ 全部为虚构占位数据：病历号 0000000、患者「患者A」、医院「院内医院」、检查日期均为虚构。
+  用途：server/tests/imaging-parsers.test.mjs 的纯函数解析断言（不发起任何网络请求）。
+-->
+<html lang="zh-CN">
+<head><meta charset="gb2312"><title>影像报告查询</title></head>
+<body>
+<form name="form1" method="post" action="ReportList.aspx" id="form1">
+  <input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+  <input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+  <input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMTY1MjM0NTY3OA9kFgJmD2QWAgIDD2QWBgIBDw8WAh4EVGV4dAUM5YWxMjDmnaHorrDlvZdkZAIDDw8WAh8ABQbml6Dnm7nlZGQCBQ8PFgIfAAUG5peg55u45YWzZGQYAQUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgEFEkdyaWRWaWV3UnB0TGlzdCRjdGwwMg==" />
+  <input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9A4B2C11" />
+  <input type="hidden" name="__SCROLLPOSITIONX" id="__SCROLLPOSITIONX" value="0" />
+  <input type="hidden" name="__SCROLLPOSITIONY" id="__SCROLLPOSITIONY" value="0" />
+
+  <table id="tblQuery" cellspacing="0" cellpadding="0" border="0">
+    <tr>
+      <td>病历号：<input name="txtPatientID" type="text" id="txtPatientID" value="" /></td>
+      <td>起始日期：<input name="txtStartDate" type="text" id="txtStartDate" value="" /></td>
+      <td>结束日期：<input name="txtEndDate" type="text" id="txtEndDate" value="" /></td>
+      <td><input type="submit" name="btnSearch" value="查询" id="btnSearch" /></td>
+    </tr>
+  </table>
+
+  <span id="lblWarning">共20条记录</span>
+
+  <table id="GridViewRptList" cellspacing="0" cellpadding="0" border="1">
+    <tr>
+      <th>医院名称</th>
+      <th>病人ID</th>
+      <th>病人姓名</th>
+      <th>病人类型</th>
+      <th>出生日期</th>
+      <th>检查科室</th>
+      <th>检查日期</th>
+      <th>检查类型</th>
+      <th>检查部位</th>
+      <th>检查方法</th>
+      <th>详情</th>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260909</td><td>CT</td><td>胸部</td><td>平扫</td>
+      <td><input type="submit" name="GridViewRptList$ctl02$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl02_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260905</td><td>MR</td><td>头颅</td><td>平扫+增强</td>
+      <td><input type="submit" name="GridViewRptList$ctl03$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl03_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>超声科</td><td>20260830</td><td>US</td><td>腹部</td><td>常规</td>
+      <td><input type="submit" name="GridViewRptList$ctl04$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl04_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260828</td><td>DX</td><td>胸部</td><td>正侧位</td>
+      <td><input type="submit" name="GridViewRptList$ctl05$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl05_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260820</td><td>CT</td><td>头颅</td><td>平扫</td>
+      <td><input type="submit" name="GridViewRptList$ctl06$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl06_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260812</td><td>CT</td><td>胸部</td><td>平扫</td>
+      <td><input type="submit" name="GridViewRptList$ctl07$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl07_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260805</td><td>MR</td><td>腰椎</td><td>平扫</td>
+      <td><input type="submit" name="GridViewRptList$ctl08$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl08_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>超声科</td><td>20260728</td><td>US</td><td>心脏</td><td>常规</td>
+      <td><input type="submit" name="GridViewRptList$ctl09$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl09_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260720</td><td>CT</td><td>上腹部</td><td>增强</td>
+      <td><input type="submit" name="GridViewRptList$ctl10$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl10_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260711</td><td>DX</td><td>腰椎</td><td>正侧位</td>
+      <td><input type="submit" name="GridViewRptList$ctl11$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl11_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260701</td><td>CT</td><td>胸部</td><td>平扫</td>
+      <td><input type="submit" name="GridViewRptList$ctl12$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl12_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>超声科</td><td>20260620</td><td>US</td><td>甲状腺</td><td>常规</td>
+      <td><input type="submit" name="GridViewRptList$ctl13$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl13_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260610</td><td>MR</td><td>头颅</td><td>平扫</td>
+      <td><input type="submit" name="GridViewRptList$ctl14$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl14_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260530</td><td>DX</td><td>胸部</td><td>正位</td>
+      <td><input type="submit" name="GridViewRptList$ctl15$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl15_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260520</td><td>CT</td><td>胸部</td><td>平扫</td>
+      <td><input type="submit" name="GridViewRptList$ctl16$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl16_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260510</td><td>MG</td><td>乳腺</td><td>常规</td>
+      <td><input type="submit" name="GridViewRptList$ctl17$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl17_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260428</td><td>RF</td><td>上消化道</td><td>造影</td>
+      <td><input type="submit" name="GridViewRptList$ctl18$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl18_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260415</td><td>XA</td><td>冠状动脉</td><td>造影</td>
+      <td><input type="submit" name="GridViewRptList$ctl19$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl19_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260401</td><td>ES</td><td>胃</td><td>内镜</td>
+      <td><input type="submit" name="GridViewRptList$ctl20$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl20_ID_ViewReport" /></td>
+    </tr>
+    <tr>
+      <td>院内医院</td><td>0000000</td><td>患者A</td><td>住院</td><td>1980-01-01</td>
+      <td>放射科</td><td>20260320</td><td>CT</td><td>鼻窦</td><td>平扫</td>
+      <td><input type="submit" name="GridViewRptList$ctl21$ID_ViewReport" value="RIS报告" id="GridViewRptList_ctl21_ID_ViewReport" /></td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>
