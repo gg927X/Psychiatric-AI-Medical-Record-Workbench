@@ -24,6 +24,7 @@ import Tabs from '@mui/material/Tabs';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import HistoryIcon from '@mui/icons-material/History';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import RestoreIcon from '@mui/icons-material/Restore';
@@ -32,6 +33,7 @@ import { recordsApi } from '../api/records';
 import { notify } from '../api/notify';
 import TextDiffView from './TextDiffView';
 import VisitSelect from './VisitSelect';
+import { copyText } from '../utils/clipboard';
 import { PRESENT_ILLNESS_REWRITE_PREFIX } from '../utils/recordHistory';
 import type {
   PatientDetail,
@@ -147,6 +149,15 @@ export default function AdmissionRecordPanel({
     } finally {
       setSaving(false);
     }
+  }
+
+  /** 一键复制当前改写结果（包含用户手工编辑后的最新内容） */
+  async function handleCopy() {
+    if (!content.trim()) {
+      notify('改写结果为空，无法复制', 'warning');
+      return;
+    }
+    await copyText(content, '已复制改写后的现病史');
   }
 
   return (
@@ -328,6 +339,16 @@ export default function AdmissionRecordPanel({
                   disabled={busy || !source.trim()}
                 >
                   重新生成
+                </Button>
+              ) : null}
+              {hasResult ? (
+                <Button
+                  variant="outlined"
+                  startIcon={<ContentCopyIcon />}
+                  onClick={() => void handleCopy()}
+                  disabled={busy || !content.trim()}
+                >
+                  一键复制
                 </Button>
               ) : null}
               <Box sx={{ flexGrow: 1 }} />

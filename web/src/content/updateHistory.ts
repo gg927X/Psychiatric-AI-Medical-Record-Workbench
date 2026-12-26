@@ -79,6 +79,16 @@ export const EARLY_DEVELOPMENT_HISTORY: EarlyDevelopmentEntry[] = [
 
 export const UPDATE_HISTORY: UpdateHistoryEntry[] = [
   {
+    version: '1.1.26',
+    date: '2026-12-26',
+    title: '现病史改写支持一键复制',
+    items: [
+      '入院记录生成的现病史改写完成后，新增「一键复制」按钮。',
+      '复制内容为当前改写结果，包含在「编辑改写结果」中手工修改后的最新文本。',
+      '复制不会保存历史、不会修改患者档案，仅写入剪贴板并给出提示。',
+    ],
+  },
+  {
     version: '1.1.25',
     date: '2026-12-22',
     title: '现病史改写提示词优化',
