@@ -184,7 +184,7 @@ export default function AdmissionRecordPanel({
               />
             </Stack>
 
-            <Stack direction="row" spacing={1} sx={{ mb: 1, flexWrap: 'wrap' }}>
+            <Stack direction="row" spacing={1} useFlexGap sx={{ mb: 1, flexWrap: 'wrap' }}>
               <Chip size="small" label={`姓名：${patient.name}`} />
               <Chip size="small" label={`病历号：${patient.medicalRecordNo || '未配置'}`} />
               <Chip size="small" label={`入院：${patient.admissionTime || '—'}`} />
@@ -218,7 +218,7 @@ export default function AdmissionRecordPanel({
                   : '默认取患者档案「现病史」，可临时调整本次输入；不会修改档案原文。'
               }
             />
-            <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1, flexWrap: 'wrap' }}>
+            <Stack direction="row" spacing={1} useFlexGap alignItems="center" sx={{ mt: 1, flexWrap: 'wrap' }}>
               <Typography variant="caption" color="text.secondary">
                 {source.length}/{MAX_SOURCE} 字
               </Typography>

@@ -79,6 +79,16 @@ export const EARLY_DEVELOPMENT_HISTORY: EarlyDevelopmentEntry[] = [
 
 export const UPDATE_HISTORY: UpdateHistoryEntry[] = [
   {
+    version: '1.1.27',
+    date: '2026-12-29',
+    title: '修复重新生成复制与窄屏按钮重叠',
+    items: [
+      '「重新生成对比」弹窗中的「一键复制」改为始终复制本次新生成的病历，不再复制旧内容。',
+      '修复内网 HTTP（非安全上下文）下弹窗内复制可能没有写入剪贴板、仍保留旧内容的问题；复制失败时不再误报成功。',
+      '修复页面宽度较窄时操作按钮换行后行间距不足、上下按钮贴靠重叠的问题。',
+    ],
+  },
+  {
     version: '1.1.26',
     date: '2026-12-26',
     title: '现病史改写支持一键复制',

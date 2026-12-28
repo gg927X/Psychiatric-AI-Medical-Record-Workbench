@@ -1,6 +1,6 @@
 {
   "name": "psychiatric-ai-medical-record-workbench",
-  "version": "1.1.26",
+  "version": "1.1.27",
   "description": "精神科 AI 病历工作台 · 面向精神科教学与病历书写训练的 AI 病历生成与结果分析系统（本地优先，Express + SQLite）",
   "type": "module",
   "engines": {

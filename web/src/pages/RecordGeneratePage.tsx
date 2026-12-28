@@ -377,7 +377,7 @@ export default function RecordGeneratePage() {
                   />
                 </Stack>
                 {patient ? (
-                  <Stack direction="row" spacing={1} sx={{ mb: 1, flexWrap: 'wrap' }}>
+                  <Stack direction="row" spacing={1} useFlexGap sx={{ mb: 1, flexWrap: 'wrap' }}>
                     <Chip size="small" label={`姓名：${patient.name}`} />
                     <Chip size="small" label={`病历号：${patient.medicalRecordNo}`} />
                     <Chip size="small" label={`入院：${patient.admissionTime}`} />
@@ -519,7 +519,7 @@ export default function RecordGeneratePage() {
                 </Box>
 
                 <Divider sx={{ my: 1.5 }} />
-                <Stack direction="row" spacing={1} flexWrap="wrap" alignItems="center">
+                <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" alignItems="center">
                   <Button
                     variant="contained"
                     startIcon={<AutoAwesomeIcon />}
