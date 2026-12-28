@@ -287,6 +287,24 @@ npm test
 - 需要端口 `3001` 空闲；如被占用请先停止本机后端；
 - 更多细节见 `server/tests/run-all.mjs` 文件头注释。
 
+## 增量更新包
+
+日常更新**默认只生成增量更新包**（用于已部署同源版本的服务器升级）：
+
+```bash
+npm run build
+npm run pack:update
+# 等价于 npm run pack（均自动带 --update --manifest）
+node scripts/verify-update-package.mjs dist-portable/<更新包>.zip
+```
+
+- 输出 `dist-portable/psych-medrecord-portable-update-*.zip` 及同名 `.sha256`，校验结果必须为 `PASS`；
+- 更新包只包含服务端代码、部署脚本、`web/dist` 与运行必需的 vendor/部署文件；
+- 不包含数据库、`.env`、`node_modules`、运行时、Caddy 可执行文件（`tools/caddy`）或 `web/src`、`web/public` 源码；
+- 构建前会自动清空 `web/dist`，避免旧哈希产物累积；
+- 当前精简更新包约 19～20MB，主要剩余体积来自 OPPO Sans 字体；
+- 完整包/离线包仅在明确需要时使用 `npm run pack:full` 生成；完整规则见 [docs/UPDATING.md](docs/UPDATING.md)。
+
 ## 主要 API 摘要
 
 所有接口返回 `{ code, message, data }`，鉴权使用 `HttpOnly` Cookie `pmr_token`。

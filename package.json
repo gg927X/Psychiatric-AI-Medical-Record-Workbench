@@ -23,8 +23,9 @@
     "daemon": "node scripts/daemon.mjs",
     "autostart": "node scripts/autostart.mjs",
     "stop": "node scripts/stop.mjs",
-    "pack": "node scripts/pack-portable.mjs",
+    "pack": "node scripts/pack-portable.mjs --update --manifest",
     "pack:update": "node scripts/pack-portable.mjs --update --manifest",
+    "pack:full": "node scripts/pack-portable.mjs",
     "verify:update": "node scripts/verify-update-package.mjs",
     "deployer": "node tools/deployer/deployer.mjs"
   },

@@ -86,6 +86,7 @@ export const UPDATE_HISTORY: UpdateHistoryEntry[] = [
       '修复构建前未清理 web/dist 导致历史哈希产物不断累积的问题，更新包不再夹带旧版页面资源。',
       '升级包不再重复携带 tools/caddy 可执行文件与 web/src、web/public 源码，只保留服务端代码、部署脚本和 web/dist 运行时产物。',
       '更新包体积从约 73MB 降至约 20MB；未压缩约 30MB，其中字体资源约占 21.7MB。',
+      '默认打包命令改为增量更新（npm run pack / pack:update）；完整包仅在明确需要时使用 npm run pack:full。',
     ],
   },
   {
