@@ -1,12 +1,12 @@
 {
   "name": "psych-medrecord-web",
   "private": true,
-  "version": "1.1.27",
+  "version": "1.1.28",
   "type": "module",
   "description": "AI病历生成与结果分析系统（精神科） · 前端（Vite + React + TS + MUI + Tailwind）",
   "scripts": {
     "dev": "vite",
-    "build": "node ../scripts/build-info.mjs && tsc --noEmit && vite build",
+    "build": "node ../scripts/build-info.mjs && node ../scripts/clean-web-dist.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit"
   },

@@ -847,7 +847,13 @@ export function cleanStale(target, keepSet, log = () => {}) {
       }
     }
   };
-  for (const prefix of CLEAN_PREFIXES) walk(prefix);
+  for (const prefix of CLEAN_PREFIXES) {
+    // 只清理包内确实包含该目录的陈旧文件。升级包已不再携带 web/src 源码，
+    // 若目标机保留了源码目录，不应因为「包内没有」而被整目录删除。
+    const hasPrefix = Array.from(keepSet).some((rel) => rel.startsWith(prefix));
+    if (!hasPrefix) continue;
+    walk(prefix);
+  }
   if (removed.length) log('info', `已清理 ${removed.length} 个陈旧文件（包内已不存在）。`);
   return removed;
 }

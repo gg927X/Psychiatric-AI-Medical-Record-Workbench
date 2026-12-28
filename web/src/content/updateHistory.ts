@@ -79,6 +79,16 @@ export const EARLY_DEVELOPMENT_HISTORY: EarlyDevelopmentEntry[] = [
 
 export const UPDATE_HISTORY: UpdateHistoryEntry[] = [
   {
+    version: '1.1.28',
+    date: '2026-12-29',
+    title: '优化更新包体积',
+    items: [
+      '修复构建前未清理 web/dist 导致历史哈希产物不断累积的问题，更新包不再夹带旧版页面资源。',
+      '升级包不再重复携带 tools/caddy 可执行文件与 web/src、web/public 源码，只保留服务端代码、部署脚本和 web/dist 运行时产物。',
+      '更新包体积从约 73MB 降至约 20MB；未压缩约 30MB，其中字体资源约占 21.7MB。',
+    ],
+  },
+  {
     version: '1.1.27',
     date: '2026-12-29',
     title: '修复重新生成复制与窄屏按钮重叠',

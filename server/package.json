@@ -1,6 +1,6 @@
 {
   "name": "psych-medrecord-server",
-  "version": "1.1.27",
+  "version": "1.1.28",
   "private": true,
   "description": "精神科模拟病历助手 · 后端（Express 4 + better-sqlite3）",
   "type": "module",

@@ -22,8 +22,9 @@
  *                       目标机零联网、零 npm install 即可启动
  *   --with-node         同时内置当前 node.exe 到 runtime/（目标机连 Node 都不用装，约 +33MB 压缩后）
  *   --no-db             不打包 server/data/app.db（用于「全新库上线」，首次启动自动建库+种子账号）
- *   --update            升级包：只带代码与页面产物（= --no-db + 不带依赖/运行时），
- *                       约 3~5MB，供服务器上的「部署管理器」覆盖升级，**永不触碰现场数据**
+ *   --update            升级包：只带服务端代码、部署脚本与已构建的 web/dist 页面产物
+ *                       （= --no-db + 不带依赖/运行时，也不重复携带 tools/caddy 与 web/src、web/public 源码），
+ *                       供服务器上的「部署管理器」覆盖升级，**永不触碰现场数据**
  *   --manifest          额外生成逐文件 SHA256SUMS.txt（校验单个文件，包内）
  *   --allow-running     跳过「端口占用检测 + WAL 收尾」（仅供测试，数据可能不完整）
  *   --out <dir>         输出目录（默认 dist-portable/，相对项目根）
@@ -111,7 +112,7 @@ function printHelp() {
   --offline           离线包：打包 server/node_modules（排除 playwright），目标机零联网启动
   --with-node         内置当前 node.exe 到 runtime/（隐含 --offline，目标机无需装 Node）
   --no-db             不打包 server/data/app.db（全新库上线，首启自动建库）
-  --update            升级包：只带代码与页面产物（≈3~5MB），供服务器部署管理器覆盖升级
+  --update            升级包：只带服务端代码、部署脚本与 web/dist 产物（不含 Caddy、web/src、web/public），供服务器部署管理器覆盖升级
   --manifest          生成逐文件 SHA256SUMS.txt（包内）
   --allow-running     跳过端口占用检测与 WAL 收尾（仅供测试，数据可能不完整）
   --out <dir>         输出目录（默认 dist-portable/）
@@ -292,6 +293,14 @@ function buildReleaseNotesTemplate(opts) {
 function shouldSkipDir(rel, opts) {
   const parts = rel.split('/');
   const name = parts[parts.length - 1];
+
+  // 升级包只替换运行时需要的代码与构建产物：
+  // - tools/caddy 是约 50MB 的独立代理可执行文件，不属于代码更新内容，现场已有 Caddy 不需要每次覆盖；
+  // - web/src、web/public 是前端源码/静态源文件，运行时只需 web/dist；构建机打包时已包含编译产物。
+  if (opts.update) {
+    if (rel === 'tools/caddy') return true;
+    if (rel === 'web/src' || rel === 'web/public') return true;
+  }
 
   // server/node_modules：离线包需要完整遍历其子树（否则通用规则会把每个依赖包都跳过）。
   // 排除项仅限测试/验收专用的大包，以及 .bin/.cache 这类元数据目录。
@@ -659,7 +668,8 @@ function printSummary(files, opts, distExists) {
   }
   if (opts.withNode) console.log('  - runtime/node.exe（内置 Node 运行时，目标机无需安装 Node.js）');
   if (opts.update) {
-    console.log('  - 【升级包】只含代码与页面产物；不含 server/data、node_modules、runtime/');
+    console.log('  - 【升级包】只含服务端代码、部署脚本与 web/dist 页面产物；不含 server/data、node_modules、runtime/');
+    console.log('  - 【升级包不含】tools/caddy（大型独立可执行文件）、web/src、web/public（源码/静态源文件）');
   } else if (opts.noDb) {
     console.log('  - 【不含】server/data/app.db（--no-db：目标机首次启动自动建库并创建 admin 账号）');
   } else {
@@ -667,7 +677,11 @@ function printSummary(files, opts, distExists) {
   }
   console.log('  - deploy-manifest.json（部署清单：包类型 / 是否含库 / 提交号，供部署管理器识别）');
   if (opts.manifest) console.log('  - SHA256SUMS.txt（逐文件校验清单）');
-  console.log('  - web/：package.json / src/ / public/ / index.html / 构建配置');
+  if (opts.update) {
+    console.log('  - web/：dist/ 构建产物（以及 package.json 等元数据；不含 src/、public/ 源码）');
+  } else {
+    console.log('  - web/：package.json / src/ / public/ / index.html / 构建配置');
+  }
   if (distExists) console.log('  - web/dist/（已存在，一并打包，目标机可离线启动前端）');
   console.log('  - docs/DEPLOY-PORTABLE.md（目标机部署说明，始终附带）');
   if (opts.withDocs) console.log('  - docs/ 其余 *.md（--with-docs）');
